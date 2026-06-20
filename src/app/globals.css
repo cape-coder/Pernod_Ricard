@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@theme {
+  /* Official VCI Color Tokens */
+  --color-dark-blue: #000A32;
+  --color-mid-blue: #023466;
+  --color-bright-blue: #7FA5D0;
+  --color-white: #FFFFFF;
+  --color-bright-warm: #D9D9C4;
+  --color-hague-grey: #48545A;
+  --color-rose: #FF9166;
+
+  /* Secondary VCI Chart/Map Colors */
+  --color-glass-green: #536359;
+  --color-barley-green: #80BF75;
+  --color-grape-green: #C2D16B;
+  --color-copper: #CD7F3C;
+  --color-cool-blue: #BAD9FF;
+  --color-maize-yellow: #FFCF0F;
+  --color-grape-burgundy: #872837;
+  --color-mid-warm: #D1B580;
+  --color-dark-warm: #8F8269;
+
+  --color-line: rgba(0, 10, 50, 0.1);
+
+  /* Typography Font Stacks */
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-inter), sans-serif;
+
+  /* Custom Spacing / Letter Spacing */
+  --letter-spacing-eyebrow: 0.18em;
+}
+
+/* Base resets & custom variables */
+:root {
+  --background: #FFFFFF;
+  --foreground: #000A32;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #FFFFFF;
+}
+::-webkit-scrollbar-thumb {
+  background: #000A32;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #023466;
+}
+
+/* Marquee Infinite Loop Keyframes */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  animation: marquee var(--marquee-duration, 35s) linear infinite;
+}
+
+/* Smooth Focus Outlines */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #023466;
+  outline-offset: 4px;
+}
+
+/* Hide scrollbar when Lenis is active (recommended for smooth scroll) */
+html.lenis {
+  height: auto;
+}
+
+.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+
+
